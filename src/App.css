@@ -1,0 +1,348 @@
+/* ==========================================================
+   NAVBAR v2 - cleaner layout, stronger contrast
+   Every selector is prefixed with .aq-root so it wins over the
+   inline <style> block without needing !important.
+   ========================================================== */
+
+/* ---------- Outer / shell ---------- */
+.aq-root .aq-nav-outer {
+  position: sticky;
+  top: 14px;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.aq-root .aq-nav-shell {
+  display: grid;
+  grid-template-columns: auto 1fr auto;   /* logo | links (centered) | actions */
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1240px;
+  padding: 10px 14px 10px 12px;
+  background: color-mix(in srgb, var(--bg-2) 82%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .06) inset,
+    0 18px 50px var(--shadow);
+}
+
+.aq-root.aq-light .aq-nav-shell {
+  background: rgba(255, 255, 255, .88);
+  border-color: rgba(20, 22, 31, .12);
+  box-shadow: 0 10px 34px rgba(20, 22, 31, .10);
+}
+
+/* ---------- Logo ---------- */
+.aq-root .aq-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.aq-root .aq-avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--violet), var(--cyan));
+  font: 700 13px var(--mono);
+  color: #0B0E17;                        /* dark text on bright gradient = readable */
+  box-shadow: 0 6px 20px rgba(139, 124, 255, .35);
+}
+
+.aq-root .aq-logo-name {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -.03em;
+  color: var(--text);
+}
+
+/* ---------- Center links ---------- */
+.aq-root .aq-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 14px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.aq-root.aq-light .aq-nav {
+  background: rgba(20, 22, 31, .05);
+  border-color: rgba(20, 22, 31, .08);
+}
+
+.aq-root .aq-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13.5px;
+}
+
+.aq-root .aq-nav-links a {
+  position: relative;
+  padding: 9px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color .2s ease, background .2s ease;
+}
+
+.aq-root .aq-nav-links a::after {        /* small accent bar on hover */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cyan);
+  transform: translateX(-50%);
+  transition: width .25s ease;
+}
+
+.aq-root .aq-nav-links a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, .07);
+  transform: none;
+}
+
+.aq-root.aq-light .aq-nav-links a:hover {
+  background: rgba(20, 22, 31, .07);
+}
+
+.aq-root .aq-nav-links a:hover::after {
+  width: 18px;
+}
+
+/* ---------- Right side ---------- */
+.aq-root .aq-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Theme toggle ---------- */
+.aq-root .aq-theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.aq-root.aq-light .aq-theme-toggle {
+  background: #F0F0F7;
+  border-color: rgba(20, 22, 31, .12);
+}
+
+.aq-root .aq-theme-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.aq-root .aq-theme-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, .08);
+}
+
+.aq-root.aq-light .aq-theme-btn:hover {
+  background: rgba(20, 22, 31, .08);
+}
+
+.aq-root .aq-theme-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
+}
+
+/* Active theme: gold with dark icon (dark mode) / deep gold with white icon (light mode) */
+.aq-root .aq-theme-toggle .aq-theme-btn.aq-active {
+  background: linear-gradient(135deg, #E3B95C, #CDA34F);
+  color: #1A1405;
+  box-shadow: 0 4px 12px rgba(205, 163, 79, .40);
+}
+
+.aq-root .aq-theme-toggle .aq-theme-btn.aq-active svg {
+  stroke: #1A1405;
+}
+
+.aq-root.aq-light .aq-theme-toggle .aq-theme-btn.aq-active {
+  background: linear-gradient(135deg, #B8841F, #9A6C14);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(154, 108, 20, .35);
+}
+
+.aq-root.aq-light .aq-theme-toggle .aq-theme-btn.aq-active svg {
+  stroke: #fff;
+}
+
+/* ---------- CTA ---------- */
+.aq-root .aq-nav-cta {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 12px;
+  font: 700 13.5px var(--body);
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--btn-grad);
+  color: var(--btn-text);
+  box-shadow: 0 6px 20px var(--btn-glow), inset 0 1px 0 rgba(255, 255, 255, .4);
+  transition: transform .25s ease, box-shadow .3s ease;
+}
+
+.aq-root .aq-nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px var(--btn-glow), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+/* Light mode: bright teal on white is weak, so use deep teal + white text */
+.aq-root.aq-light .aq-nav-cta {
+  background: linear-gradient(135deg, #0F8F86, #0B6F68);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(11, 111, 104, .35);
+}
+
+.aq-root.aq-light .aq-nav-cta:hover {
+  box-shadow: 0 10px 26px rgba(11, 111, 104, .45);
+}
+
+/* ---------- Light-mode text contrast boost (whole page) ---------- */
+.aq-root.aq-light {
+  --muted: #3B3E55;       /* darker than before, passes AA on #F6F6FB */
+  --cyan: #0E8A80;        /* teal readable on white */
+}
+
+/* ---------- Focus ---------- */
+.aq-root .aq-nav-links a:focus-visible,
+.aq-root .aq-theme-btn:focus-visible,
+.aq-root .aq-nav-cta:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .aq-root .aq-nav-shell { gap: 12px; }
+  .aq-root .aq-nav-links a { padding: 9px 11px; font-size: 12.5px; }
+  .aq-root .aq-logo-name { font-size: 17px; }
+}
+
+@media (max-width: 900px) {
+  .aq-root .aq-nav-outer { top: 10px; padding: 0 16px; }
+  .aq-root .aq-nav-shell { grid-template-columns: 1fr auto; padding: 10px 12px; }
+  .aq-root .aq-nav { display: none; }
+}
+
+@media (max-width: 560px) {
+  .aq-root .aq-theme-toggle { display: none; }
+  .aq-root .aq-logo-name { font-size: 16px; }
+  .aq-root .aq-avatar { width: 38px; height: 38px; }
+  .aq-root .aq-nav-cta { padding: 11px 15px; font-size: 12px; }
+}
+  /* ===== LIGHT MODE GLOW-UP ===== */
+
+  /* 1. Background: soft lavender → mint wash, colourful orbs, dotted grid */
+  .aq-root.aq-light{
+    background:
+      radial-gradient(1100px 600px at 8% -5%, rgba(123,108,255,.16), transparent 60%),
+      radial-gradient(900px 600px at 100% 10%, rgba(31,181,169,.15), transparent 60%),
+      linear-gradient(180deg,#F8F7FF 0%,#F1F8F8 55%,#FBF8F3 100%);
+    --card:rgba(255,255,255,.88);
+    --shadow:rgba(60,50,140,.12);
+  }
+  .aq-root.aq-light .aq-bg-orbs{ opacity:1; }
+  .aq-root.aq-light .aq-bg-orb{ filter:blur(90px); }
+  .aq-root.aq-light .aq-bg-orb-1{ background:radial-gradient(circle,rgba(123,108,255,.30),transparent 70%); }
+  .aq-root.aq-light .aq-bg-orb-2{ background:radial-gradient(circle,rgba(31,181,169,.26),transparent 70%); }
+  .aq-root.aq-light .aq-bg-orb-3{ background:radial-gradient(circle,rgba(255,170,120,.22),transparent 70%); }
+  .aq-root.aq-light .aq-bg-grid{
+    opacity:.22;
+    background-image:radial-gradient(rgba(20,22,31,.28) 1px,transparent 1.2px);
+    background-size:28px 28px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 25%,#000 20%,transparent 75%);
+    mask-image:radial-gradient(ellipse 80% 70% at 50% 25%,#000 20%,transparent 75%);
+  }
+  .aq-root.aq-light ::selection{ background:rgba(123,108,255,.28); }
+
+  /* 2. Navbar: frosted white with soft lift */
+  .aq-root.aq-light .aq-nav-shell{
+    background:rgba(255,255,255,.80);
+    border:1px solid rgba(123,108,255,.20);
+    box-shadow:0 1px 0 #fff inset, 0 14px 40px rgba(60,50,140,.12);
+  }
+  .aq-root.aq-light .aq-nav{ background:rgba(123,108,255,.07); border-color:rgba(123,108,255,.14); }
+  .aq-root.aq-light .aq-nav-links a:hover{ background:#fff; color:#14161F; box-shadow:0 2px 10px rgba(60,50,140,.10); }
+  .aq-root.aq-light .aq-avatar{ color:#fff; box-shadow:0 8px 20px rgba(123,108,255,.40); }
+
+  /* 3. Hero text: richer gradient + dark readable body */
+  .aq-root.aq-light .aq-grad-text{
+    background-image:linear-gradient(100deg,#4C3FD6 0%,#7B6CFF 30%,#0A9F94 65%,#4C3FD6 100%);
+    background-size:220% auto;
+  }
+  .aq-root.aq-light .aq-hero h1{ color:#12142A; }
+  .aq-root.aq-light .aq-hero-sub{ color:#3B3E55; }
+  .aq-root.aq-light .aq-eyebrow{ background:#fff; box-shadow:0 4px 16px rgba(15,143,134,.15); }
+  .aq-root.aq-light .aq-role-typer{
+    background:#fff; border:1px solid rgba(123,108,255,.22);
+    padding:8px 14px; border-radius:10px; box-shadow:0 4px 14px rgba(60,50,140,.08);
+  }
+  .aq-root.aq-light .aq-role-typer .aq-prompt{ color:#6B6F8E; }
+  .aq-root.aq-light .aq-stat-number{ background-image:linear-gradient(135deg,#4C3FD6,#0A9F94); }
+  .aq-root.aq-light .aq-hero-stats{ border-top-color:rgba(20,22,31,.12); }
+
+  /* 4. Buttons: teal gradient with coloured shadow */
+  .aq-root.aq-light .aq-btn-grad,
+  .aq-root.aq-light .aq-modal-submit,
+  .aq-root.aq-light .aq-nav-cta{
+    background:linear-gradient(135deg,#12A398,#0B6F68);
+    border-color:#0A5F59;
+    box-shadow:0 8px 22px rgba(11,111,104,.30);
+  }
+  .aq-root.aq-light .aq-btn-grad:hover,
+  .aq-root.aq-light .aq-modal-submit:hover,
+  .aq-root.aq-light .aq-nav-cta:hover{ box-shadow:0 12px 28px rgba(11,111,104,.40); }
+  .aq-root.aq-light .aq-btn-outline{ background:#fff; box-shadow:0 4px 14px rgba(60,50,140,.08); }
+
+  /* 5. Marquee strip */
+  .aq-root.aq-light .aq-marquee{
+    background:linear-gradient(90deg,rgba(123,108,255,.08),rgba(255,255,255,.9) 30%,rgba(255,255,255,.9) 70%,rgba(31,181,169,.10));
+    border-color:rgba(20,22,31,.10);
+  }
+  .aq-root.aq-light .aq-marquee-item{ color:#2A2D45; font-weight:500; }
+  .aq-root.aq-light .aq-marquee-dot{ background:linear-gradient(135deg,#7B6CFF,#0A9F94); }
+
+  /* 6. Sections: alternating tint + gradient label pill */
+  .aq-root.aq-light .aq-section{ border-top-color:rgba(20,22,31,.07); }
+  .aq-root.aq-light #work,
+  .aq-root.aq-light #about{ background:linear-gradient(180deg,rgba(123,108,255,.045),rgba(31,181,169,.04)); }
+  .aq-root.aq-light .aq-section-label{
+    display:inline-block; color:#4C3FD6; background:rgba(123,108,255,.10);
+    border:1px solid rgba(123,108,255,.22); padding:6px 14px; border-radius:999px;
+    font-size:11.5px; margin-bottom:16px;}
