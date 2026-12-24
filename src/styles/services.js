@@ -103,6 +103,13 @@ const services = `
     animation:aq-ring-spin 4s linear infinite; }
   @keyframes aq-ring-spin{ to{ --aq-angle:360deg; } }
   @media (prefers-reduced-motion:reduce){ .aq-root .aq-sv-card .aq-ring{ animation:none; } }
-`;
+    /* mobile par poora logo naam */
+  @media (max-width:850px){
+    .aq-root .aq-logo .aq-logo-word{ display:flex; flex-direction:column; }
+    .aq-root .aq-logo .aq-logo-word .aq-logo-sub{ display:block; visibility:visible; opacity:1; font-size:8.5px; letter-spacing:.26em; white-space:nowrap; }
+    .aq-root .aq-logo .aq-logo-name{ font-size:18px; line-height:1.1; white-space:nowrap; }
+  }
+`
+;
 
 export default services;
