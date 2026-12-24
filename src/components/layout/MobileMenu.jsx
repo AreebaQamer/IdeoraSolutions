@@ -9,7 +9,7 @@ export default function MobileMenu({ goHome, theme, setTheme }) {
       <div className="aq-mm-label">Explore</div>
       <a className="aq-mm-link" href="/industries">Industries</a>
       <a className="aq-mm-link" href="/projects">Projects</a>
-      <a className="aq-mm-link" href="/#process">Process</a>
+      <a className="aq-mm-link" href="/process">Process</a>
       <a className="aq-mm-link" href="/contact">Contact</a>
       <ThemeToggle className="aq-mm-theme" theme={theme} setTheme={setTheme} />
     </div>
