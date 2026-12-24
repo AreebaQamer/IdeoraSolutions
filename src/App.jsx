@@ -17,6 +17,7 @@ import ProjectPage from "./pages/ProjectPage";
 import IndustriesPage from "./pages/IndustriesPage";
 import IndustryPage from "./pages/IndustryPage";
 import PlanPage from "./pages/PlanPage";
+import ProcessPage from "./pages/ProcessPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import ServicePage from "./pages/ServicePage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
@@ -55,6 +56,7 @@ export default function AgencyPortfolio() {
 
         {page === "services" && <ServicePage openContact={openContact} />}
         {page === "service" && <ServiceDetailPage key={serviceSlug} slug={serviceSlug} openContact={openContact} />}
+        {page === "process" && <ProcessPage openContact={openContact} />}
         {page === "plan" && <PlanPage slug={route.slug} openContact={openContact} />}
         {page === "projects" && <ProjectsPage openContact={openContact} />}
         {page === "about" && <AboutPage openContact={openContact} />}

@@ -20,7 +20,7 @@ export default function Navbar({ route, goHome, theme, setTheme, menuOpen, setMe
             <a href="/services" aria-current={route.name === "services" || route.name === "plan" ? "page" : undefined}>Services</a>
             <a href="/industries" aria-current={route.name === "industries" || route.name === "industry" ? "page" : undefined}>Industries</a>
             <a href="/projects">Projects</a>
-            <a href="/#process">Process</a>
+            <a href="/process">Process</a>
             <a href="/contact">Contact</a>
           </div>
         </nav>

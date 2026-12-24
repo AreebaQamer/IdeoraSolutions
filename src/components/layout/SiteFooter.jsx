@@ -10,10 +10,35 @@ const css = `
   .aq-ft-contact{ margin:0 0 22px; }
   .aq-root .aq-ft-contact a, .aq-root .aq-ft-contact span{ display:block; margin-bottom:8px; overflow-wrap:anywhere; font-size:14px; color:var(--muted); text-decoration:none; }
   .aq-root .aq-ft-contact a:hover{ color:var(--cyan); }
-  @media (max-width:1100px){ .aq-root .aq-ft-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } .aq-ft-brand{ grid-column:1 / -1; } }
-  @media (max-width:480px){ .aq-root .aq-ft-grid{ grid-template-columns:minmax(0,1fr); } }
-`;
+  @media (max-width:1100px){
+    .aq-root .aq-ft-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .aq-root .aq-ft-brand{ grid-column:1 / -1; }
+  }
+  @media (max-width:700px){
+    .aq-root .aq-ft-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
+    .aq-root .aq-ft-brand{ grid-column:1 / -1; margin-bottom:10px; }
+    .aq-root .aq-ft-brand .aq-btn-grad{ display:flex; justify-content:center; }
 
+    .aq-root .aq-ft-grid nav{ min-width:0; padding:22px 0; border-top:1px solid var(--card-border); }
+    .aq-root .aq-ft-grid nav h4{ margin:0 0 10px; }
+    .aq-root .aq-ft-grid nav a{ display:block; margin:0; padding:6px 0; font-size:13.5px; line-height:1.4; }
+
+    /* Services aur How we engage saath saath */
+    .aq-root .aq-ft-grid nav[aria-label="Services"]{ order:1; }
+    .aq-root .aq-ft-grid nav[aria-label="How we engage"]{ order:2; }
+
+    /* Industries aur Company poori width, andar 2 columns */
+    .aq-root .aq-ft-grid nav[aria-label="Industries"],
+    .aq-root .aq-ft-grid nav[aria-label="Company"]{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px; align-content:start; }
+    .aq-root .aq-ft-grid nav[aria-label="Industries"]{ order:3; }
+    .aq-root .aq-ft-grid nav[aria-label="Company"]{ order:4; }
+    .aq-root .aq-ft-grid nav[aria-label="Industries"] h4,
+    .aq-root .aq-ft-grid nav[aria-label="Company"] h4{ grid-column:1 / -1; }
+
+    .aq-root .aq-ft-bottom{ display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; }
+    .aq-root .aq-ft-bottom div{ display:flex; gap:20px; }
+  }
+`;
 // ===== FOOTER =====
 export default function SiteFooter() {
   return (
@@ -52,7 +77,7 @@ export default function SiteFooter() {
             <h4>Company</h4>
             <a href="/about">About</a>
             <a href="/projects">Projects</a>
-            <a href="/#process">Process</a>
+            <a href="/process">Process</a>
             <a href="/contact">Contact</a>
           </nav>
         </div>

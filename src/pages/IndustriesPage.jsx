@@ -37,6 +37,24 @@ const css = `
 .aq-ix-menu button:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
 @media (max-width:850px){ .aq-ix-menu{ position:static; } .aq-ix-menu button::after{ display:none; } }
 @media (prefers-reduced-motion:reduce){ .aq-ix-menu button, .aq-ix-menu button::after{ transition:none; } }
+/* mobile layout */
+@media (max-width:850px){
+  .aq-ix{ grid-template-columns:minmax(0,1fr); gap:14px; }
+  .aq-ix-menu{ display:flex; flex-wrap:nowrap; gap:8px; min-width:0; overflow-x:auto; scroll-snap-type:x proximity; padding:4px 2px 8px; background:none; border:0; border-radius:0; box-shadow:none; backdrop-filter:none; scrollbar-width:none; }
+  .aq-ix-menu::-webkit-scrollbar{ display:none; }
+  .aq-ix-menu button{ flex:0 0 auto; white-space:nowrap; scroll-snap-align:start; padding:10px 16px; border-radius:999px; background:var(--card); border-color:var(--card-border); }
+  .aq-ix-menu button::before{ display:none; }
+  .aq-ix-menu button:hover{ transform:none; }
+  .aq-ix-menu button[aria-pressed="true"]{ box-shadow:none; border-color:var(--cyan); }
+  .aq-ix-panel{ padding:18px; border-radius:20px; text-align:center; }
+  .aq-ix-top{ gap:14px; margin-bottom:18px; }
+  .aq-ix-top .aq-ia-art{ order:-1; width:100%; max-width:300px; margin:0 auto; }
+  .aq-ix-top h2{ font-size:22px; }
+  .aq-ix-top p{ font-size:14px; }
+  .aq-ix-build{ grid-template-columns:1fr; gap:10px; margin-bottom:18px; text-align:left; }
+  .aq-ix-build div{ padding:12px 14px; border-left:3px solid var(--cyan); }
+  .aq-root .aq-ix-panel a{ display:block; padding:12px; border-radius:999px; border:1px solid var(--cyan); }
+}
 `;
 
 export default function IndustriesPage({ openContact }) {

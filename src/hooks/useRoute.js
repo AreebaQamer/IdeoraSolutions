@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { navigate, readRoute } from "../utils/routing";
 
-const SERVICE_PATH = /^\/services\/([^/]+)\/?$/;
+const OWN_PATH = /^\/(process|services\/[^/]+)\/?$/;
 
 function currentRoute() {
-  const match = window.location.pathname.match(SERVICE_PATH);
+  const path = window.location.pathname;
+  if (/^\/process\/?$/.test(path)) return { name: "process" };
+  const match = path.match(/^\/services\/([^/]+)\/?$/);
   if (match) return { name: "service", slug: decodeURIComponent(match[1]) };
   return readRoute();
 }
@@ -22,7 +24,7 @@ export default function useRoute() {
       if (!link || link.target === "_blank") return;
       e.preventDefault();
       const href = link.getAttribute("href");
-      if (SERVICE_PATH.test(href)) {
+      if (OWN_PATH.test(href)) {
         window.history.pushState({}, "", href);
         onChange();
         return;
